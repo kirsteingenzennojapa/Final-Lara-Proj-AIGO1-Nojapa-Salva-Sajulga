@@ -17,13 +17,15 @@
     <body class="font-sans text-slate-900 antialiased">
         <div class="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-4 py-10">
             <a href="/" class="mb-6 flex items-center gap-3">
-                <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-teal-700 text-2xl font-bold text-white">+</span>
+                <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-teal-700 text-white">
+                    <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7V3Z" fill="currentColor"/></svg>
+                </span>
                 <span>
                     <span class="block text-xl font-bold text-slate-800">CAMS</span>
                     <span class="block text-xs text-slate-500">Clinic Appointment Management System</span>
                 </span>
             </a>
-            <div class="w-full max-w-md rounded-xl border border-slate-200 bg-white px-6 py-7 shadow-lg">
+            <div class="w-full max-w-md rounded-xl border border-slate-200 bg-white px-6 py-7 shadow-sm sm:px-8">
                 {{ $slot }}
             </div>
         </div>

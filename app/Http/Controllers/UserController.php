@@ -14,7 +14,9 @@ class UserController extends Controller
      */
     public function index()
     {
+        $adminCount = User::where('role', 'admin')->count();
         $users = User::query()
+            ->withCount('appointments')
             ->when(request('search'), fn ($query, $search) => $query->where(function ($query) use ($search) {
                 $query->where('name', 'like', "%{$search}%")
                     ->orWhere('email', 'like', "%{$search}%");
@@ -24,7 +26,7 @@ class UserController extends Controller
             ->paginate(10)
             ->withQueryString();
 
-        return view('users.index', compact('users'));
+        return view('users.index', compact('users', 'adminCount'));
     }
 
     /**
@@ -63,7 +65,9 @@ class UserController extends Controller
      */
     public function edit(User $user)
     {
-        return view('users.edit', compact('user'));
+        $adminCount = User::where('role', 'admin')->count();
+
+        return view('users.edit', compact('user', 'adminCount'));
     }
 
     /**

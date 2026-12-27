@@ -1,4 +1,8 @@
 <x-guest-layout>
+    <div class="mb-6">
+        <h1 class="text-xl font-bold text-slate-800">Set a new password</h1>
+        <p class="mt-1 text-sm text-slate-500">Choose a new password for your CAMS account.</p>
+    </div>
     <form method="POST" action="{{ route('password.store') }}">
         @csrf
 

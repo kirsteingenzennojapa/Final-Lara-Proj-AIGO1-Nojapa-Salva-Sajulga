@@ -1,4 +1,8 @@
 <x-guest-layout>
+    <div class="mb-6">
+        <h1 class="text-xl font-bold text-slate-800">Create an account</h1>
+        <p class="mt-1 text-sm text-slate-500">New registrations are assigned the Staff role.</p>
+    </div>
     <form method="POST" action="{{ route('register') }}">
         @csrf
 
@@ -40,7 +44,7 @@
         </div>
 
         <div class="flex items-center justify-end mt-4">
-            <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('login') }}">
+            <a class="text-sm font-medium text-teal-700 hover:text-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-700" href="{{ route('login') }}">
                 {{ __('Already registered?') }}
             </a>
 

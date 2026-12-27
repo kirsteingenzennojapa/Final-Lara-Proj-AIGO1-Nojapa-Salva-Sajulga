@@ -1,10 +1,16 @@
 <x-app-layout>
-    <x-slot name="header"><h1 class="text-xl font-bold text-slate-800">Create User</h1></x-slot>
-    <div class="max-w-2xl rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
-        <form method="POST" action="{{ route('users.store') }}" class="space-y-5">
-            @csrf
-            @include('users.form')
-            <div class="flex gap-3"><button class="rounded-md bg-teal-700 px-4 py-2 text-sm font-semibold text-white">Create User</button><a href="{{ route('users.index') }}" class="rounded-md border border-slate-300 px-4 py-2 text-sm">Cancel</a></div>
-        </form>
-    </div>
+<div class="mb-6">
+    <h2 class="text-2xl font-bold tracking-tight text-slate-800 sm:text-3xl">Create User</h2>
+    <p class="mt-2 text-sm text-slate-500">Add an administrator or staff account to CAMS.</p>
+</div>
+<section class="max-w-3xl rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+    <form method="POST" action="{{ route('users.store') }}" class="space-y-5">
+        @csrf
+        @include('users.form')
+        <div class="flex flex-col-reverse gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:justify-end">
+            <a href="{{ route('users.index') }}" class="inline-flex justify-center rounded-md border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Cancel</a>
+            <button type="submit" class="inline-flex justify-center rounded-md bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2">Create User</button>
+        </div>
+    </form>
+</section>
 </x-app-layout>

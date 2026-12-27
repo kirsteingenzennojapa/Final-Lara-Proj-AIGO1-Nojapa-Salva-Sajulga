@@ -18,7 +18,22 @@ class ProfileTest extends TestCase
             ->actingAs($user)
             ->get('/profile');
 
-        $response->assertOk();
+        $response
+            ->assertOk()
+            ->assertSee('Manage your personal information and account security.')
+            ->assertSee('Save Changes')
+            ->assertSee('Update Password')
+            ->assertSee('Staff')
+            ->assertSee('Main navigation')
+            ->assertSee('lg:pl-64')
+            ->assertSee('lg:pl-20')
+            ->assertSeeInOrder([
+                '<main ',
+                'My Profile',
+                'Profile Information',
+                'Update Password',
+                '</main>',
+            ], false);
     }
 
     public function test_profile_information_can_be_updated(): void
