@@ -570,6 +570,12 @@ Do not regenerate an existing application key unnecessarily.
 
 Patient, Doctor, and Appointment Management CRUD functionalities are assigned to Member 2 and Member 3. Shared models, migrations, and application components are prepared for integration.
 
+## Local Development Accounts
+
+
+- Admin: `admin@cams.test`
+- Staff: `staff@cams.test`
+
 ## Repository
 
 GitHub:
