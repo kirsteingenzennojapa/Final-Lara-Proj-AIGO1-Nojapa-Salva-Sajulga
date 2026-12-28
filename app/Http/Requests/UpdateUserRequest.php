@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Rules\CamsEmailDomain;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -26,7 +27,13 @@ class UpdateUserRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($this->route('user'))],
+            'email' => [
+                'required',
+                'email',
+                'max:255',
+                Rule::unique('users', 'email')->ignore($this->route('user')),
+                new CamsEmailDomain,
+            ],
             'password' => ['nullable', 'confirmed', Password::defaults()],
             'role' => ['required', Rule::in(['admin', 'staff'])],
         ];

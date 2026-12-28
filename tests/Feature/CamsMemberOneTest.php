@@ -38,14 +38,14 @@ class CamsMemberOneTest extends TestCase
     {
         $this->post('/register', [
             'name' => 'New Staff',
-            'email' => 'newstaff@example.test',
+            'email' => 'newstaff@cams.test',
             'password' => 'Password123!',
             'password_confirmation' => 'Password123!',
             'role' => 'admin',
         ]);
 
         $this->assertDatabaseHas('users', [
-            'email' => 'newstaff@example.test',
+            'email' => 'newstaff@cams.test',
             'role' => 'staff',
         ]);
     }
@@ -63,13 +63,13 @@ class CamsMemberOneTest extends TestCase
 
         $this->actingAs($staff)->post('/users', [
             'name' => 'Unauthorized Admin',
-            'email' => 'unauthorized@example.test',
+            'email' => 'unauthorized@cams.test',
             'password' => 'Password123!',
             'password_confirmation' => 'Password123!',
             'role' => 'admin',
         ])->assertForbidden();
 
-        $this->assertDatabaseMissing('users', ['email' => 'unauthorized@example.test']);
+        $this->assertDatabaseMissing('users', ['email' => 'unauthorized@cams.test']);
         $this->assertSame(1, User::count());
     }
 
@@ -78,13 +78,13 @@ class CamsMemberOneTest extends TestCase
         $staff = User::factory()->create(['role' => 'staff']);
         $target = User::factory()->create([
             'name' => 'Target Staff',
-            'email' => 'target@example.test',
+            'email' => 'target@cams.test',
             'role' => 'staff',
         ]);
 
         $payload = [
             'name' => 'Unauthorized Change',
-            'email' => 'changed@example.test',
+            'email' => 'changed@cams.test',
             'password' => '',
             'password_confirmation' => '',
             'role' => 'admin',
@@ -94,7 +94,7 @@ class CamsMemberOneTest extends TestCase
         $this->assertDatabaseHas('users', [
             'id' => $target->id,
             'name' => 'Target Staff',
-            'email' => 'target@example.test',
+            'email' => 'target@cams.test',
             'role' => 'staff',
         ]);
 
@@ -102,7 +102,7 @@ class CamsMemberOneTest extends TestCase
         $this->assertDatabaseHas('users', [
             'id' => $target->id,
             'name' => 'Target Staff',
-            'email' => 'target@example.test',
+            'email' => 'target@cams.test',
             'role' => 'staff',
         ]);
     }
@@ -110,20 +110,20 @@ class CamsMemberOneTest extends TestCase
     public function test_staff_cannot_delete_users(): void
     {
         $staff = User::factory()->create(['role' => 'staff']);
-        $target = User::factory()->create(['email' => 'protected@example.test']);
+        $target = User::factory()->create(['email' => 'protected@cams.test']);
 
         $this->actingAs($staff)->delete("/users/{$target->id}")->assertForbidden();
 
         $this->assertDatabaseHas('users', [
             'id' => $target->id,
-            'email' => 'protected@example.test',
+            'email' => 'protected@cams.test',
         ]);
         $this->assertSame(2, User::count());
     }
 
     public function test_staff_cannot_promote_themselves_through_profile_updates(): void
     {
-        $staff = User::factory()->create(['role' => 'staff']);
+        $staff = User::factory()->create(['role' => 'staff', 'email' => 'rolechange@cams.test']);
 
         $this->actingAs($staff)->patch('/profile', [
             'name' => 'Updated Staff',
@@ -140,27 +140,63 @@ class CamsMemberOneTest extends TestCase
 
     public function test_admin_can_create_and_update_users(): void
     {
-        $admin = User::factory()->create(['role' => 'admin']);
+        $admin = User::factory()->create(['role' => 'admin', 'email' => 'admin-crud@cams.test']);
 
         $this->actingAs($admin)->post('/users', [
             'name' => 'Created Staff',
-            'email' => 'created@example.test',
+            'email' => 'created@cams.test',
             'password' => 'Password123!',
             'password_confirmation' => 'Password123!',
             'role' => 'staff',
         ])->assertRedirect('/users');
 
-        $created = User::where('email', 'created@example.test')->firstOrFail();
+        $created = User::where('email', 'created@cams.test')->firstOrFail();
 
         $this->actingAs($admin)->patch("/users/{$created->id}", [
             'name' => 'Updated Staff',
-            'email' => 'updated@example.test',
+            'email' => 'updated@cams.test',
             'password' => '',
             'password_confirmation' => '',
             'role' => 'staff',
         ])->assertRedirect('/users');
 
         $this->assertSame('Updated Staff', $created->fresh()->name);
+    }
+
+    public function test_admin_user_management_rejects_non_cams_email_addresses(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin', 'email' => 'admin-domain@cams.test']);
+
+        $this->actingAs($admin)->post('/users', [
+            'name' => 'Gmail Account',
+            'email' => 'gmail-account@gmail.com',
+            'password' => 'Password123!',
+            'password_confirmation' => 'Password123!',
+            'role' => 'staff',
+        ])->assertSessionHasErrors('email');
+
+        $this->assertDatabaseMissing('users', ['email' => 'gmail-account@gmail.com']);
+
+        $target = User::factory()->create([
+            'name' => 'Existing Staff',
+            'email' => 'existing-staff@cams.test',
+            'role' => 'staff',
+        ]);
+
+        $this->actingAs($admin)->patch("/users/{$target->id}", [
+            'name' => 'Changed Staff',
+            'email' => 'changed@gmail.com',
+            'password' => '',
+            'password_confirmation' => '',
+            'role' => 'staff',
+        ])->assertSessionHasErrors('email');
+
+        $this->assertDatabaseHas('users', [
+            'id' => $target->id,
+            'name' => 'Existing Staff',
+            'email' => 'existing-staff@cams.test',
+            'role' => 'staff',
+        ]);
     }
 
     public function test_admin_can_list_and_delete_an_unreferenced_user(): void
@@ -182,7 +218,7 @@ class CamsMemberOneTest extends TestCase
 
     public function test_admin_cannot_delete_self(): void
     {
-        $admin = User::factory()->create(['role' => 'admin']);
+        $admin = User::factory()->create(['role' => 'admin', 'email' => 'last-admin@cams.test']);
 
         $this->actingAs($admin)->delete("/users/{$admin->id}")
             ->assertSessionHasErrors('delete');
@@ -195,7 +231,7 @@ class CamsMemberOneTest extends TestCase
 
     public function test_last_admin_cannot_be_demoted_or_deleted(): void
     {
-        $admin = User::factory()->create(['role' => 'admin']);
+        $admin = User::factory()->create(['role' => 'admin', 'email' => 'last-admin@cams.test']);
 
         $this->actingAs($admin)->patch("/users/{$admin->id}", [
             'name' => $admin->name,

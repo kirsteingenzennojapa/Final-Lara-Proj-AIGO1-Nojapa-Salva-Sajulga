@@ -8,8 +8,9 @@
     </div>
     <div>
         <label for="email" class="block text-sm font-medium text-slate-700">Email address</label>
-        <input id="email" type="email" name="email" value="{{ old('email', $editing ? $user->email : '') }}" required autocomplete="email"
+        <input id="email" type="email" name="email" value="{{ old('email', $editing ? $user->email : '') }}" placeholder="name@cams.test" required autocomplete="email"
                class="mt-1.5 block w-full rounded-md border-slate-300 text-sm shadow-sm focus:border-teal-700 focus:ring-teal-700">
+        <p class="mt-1.5 text-xs text-slate-500">CAMS Staff and Administrator accounts must use @cams.test.</p>
         @error('email')<p class="mt-1.5 text-sm text-red-600">{{ $message }}</p>@enderror
     </div>
     <div>

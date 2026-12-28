@@ -20,12 +20,26 @@ class RegistrationTest extends TestCase
     {
         $response = $this->post('/register', [
             'name' => 'Test User',
-            'email' => 'test@example.com',
+            'email' => 'test@cams.test',
             'password' => 'password',
             'password_confirmation' => 'password',
         ]);
 
         $this->assertAuthenticated();
         $response->assertRedirect(route('dashboard', absolute: false));
+    }
+
+    public function test_registration_rejects_gmail_addresses(): void
+    {
+        $response = $this->from('/register')->post('/register', [
+            'name' => 'Gmail Staff',
+            'email' => 'staff@gmail.com',
+            'password' => 'password',
+            'password_confirmation' => 'password',
+        ]);
+
+        $response->assertRedirect('/register')->assertSessionHasErrors('email');
+        $this->assertDatabaseMissing('users', ['email' => 'staff@gmail.com']);
+        $this->assertGuest();
     }
 }

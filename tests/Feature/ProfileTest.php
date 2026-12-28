@@ -12,7 +12,7 @@ class ProfileTest extends TestCase
 
     public function test_profile_page_is_displayed(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->create(['email' => 'profile-view@cams.test']);
 
         $response = $this
             ->actingAs($user)
@@ -38,13 +38,13 @@ class ProfileTest extends TestCase
 
     public function test_profile_information_can_be_updated(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->create(['email' => 'profile-update@cams.test']);
 
         $response = $this
             ->actingAs($user)
             ->patch('/profile', [
                 'name' => 'Test User',
-                'email' => 'test@example.com',
+                'email' => 'test@cams.test',
             ]);
 
         $response
@@ -54,13 +54,33 @@ class ProfileTest extends TestCase
         $user->refresh();
 
         $this->assertSame('Test User', $user->name);
-        $this->assertSame('test@example.com', $user->email);
+        $this->assertSame('test@cams.test', $user->email);
         $this->assertNull($user->email_verified_at);
+    }
+
+    public function test_profile_rejects_non_cams_email_addresses_without_changing_account(): void
+    {
+        $user = User::factory()->create(['email' => 'profile@cams.test']);
+
+        $this->actingAs($user)
+            ->from('/profile')
+            ->patch('/profile', [
+                'name' => 'Changed Name',
+                'email' => 'profile@gmail.com',
+            ])
+            ->assertRedirect('/profile')
+            ->assertSessionHasErrors('email');
+
+        $this->assertDatabaseHas('users', [
+            'id' => $user->id,
+            'name' => $user->name,
+            'email' => 'profile@cams.test',
+        ]);
     }
 
     public function test_email_verification_status_is_unchanged_when_the_email_address_is_unchanged(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->create(['email' => 'verified@cams.test']);
 
         $response = $this
             ->actingAs($user)

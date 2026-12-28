@@ -59,7 +59,7 @@ The core application foundation and Member 1 implementation are substantially co
 
 Permissions for Patient, Doctor, and Appointment Management will be finalized during module integration.
 
-Public registration creates Staff accounts by default. Administrator privileges cannot be assigned through public registration.
+All CAMS user accounts must use an `@cams.test` email address. This rule is enforced on public registration, Admin-managed account creation and updates, and profile email changes. Public registration creates Staff accounts by default; administrator privileges cannot be assigned through public registration. Gmail addresses are not valid CAMS account addresses.
 
 ## Technology Stack
 

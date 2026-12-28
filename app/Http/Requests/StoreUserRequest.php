@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Rules\CamsEmailDomain;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -26,7 +27,7 @@ class StoreUserRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', 'max:255', 'unique:users,email'],
+            'email' => ['required', 'email', 'max:255', 'unique:users,email', new CamsEmailDomain],
             'password' => ['required', 'confirmed', Password::defaults()],
             'role' => ['required', Rule::in(['admin', 'staff'])],
         ];

@@ -1,7 +1,7 @@
 <x-guest-layout>
     <div class="mb-6">
         <h1 class="text-xl font-bold text-slate-800">Create an account</h1>
-        <p class="mt-1 text-sm text-slate-500">New registrations are assigned the Staff role.</p>
+        <p class="mt-1 text-sm text-slate-500">Use a @cams.test email address. New registrations are assigned the Staff role.</p>
     </div>
     <form method="POST" action="{{ route('register') }}">
         @csrf
@@ -16,7 +16,7 @@
         <!-- Email Address -->
         <div class="mt-4">
             <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" />
+            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" placeholder="name@cams.test" required autocomplete="username" />
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
 
