@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\PatientController;
+use App\Http\Controllers\DoctorController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -20,6 +22,13 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
+    // Patient Management
+    Route::resource('patients', PatientController::class);
+
+    // Doctor Management
+    Route::resource('doctors', DoctorController::class);
+
+    // Admin-only User Management
     Route::middleware('role:admin')->group(function () {
         Route::resource('users', UserController::class);
     });

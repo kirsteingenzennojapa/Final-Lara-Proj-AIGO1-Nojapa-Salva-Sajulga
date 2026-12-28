@@ -20,9 +20,18 @@
 
     <nav class="flex-1 space-y-1 overflow-y-auto px-3 py-5">
         <x-sidebar-link href="{{ route('dashboard') }}" label="Dashboard" icon="dashboard" :active="request()->routeIs('dashboard')" />
-        <x-sidebar-link label="Patients" icon="patients" disabled />
-        <x-sidebar-link label="Doctors" icon="doctors" disabled />
-        <x-sidebar-link label="Appointments" icon="appointments" disabled />
+    <x-sidebar-link
+    href="{{ route('patients.index') }}"
+    label="Patients"
+    icon="patients"
+    :active="request()->routeIs('patients.*')"/>
+<x-sidebar-link
+    href="{{ route('doctors.index') }}"
+    label="Doctors"
+    icon="doctors"
+    :active="request()->routeIs('doctors.*')"
+/>
+<x-sidebar-link label="Appointments" icon="appointments" disabled />
         @if (auth()->user()->isAdmin())
             <x-sidebar-link href="{{ route('users.index') }}" label="User Management" icon="users" :active="request()->routeIs('users.*')" />
         @endif
