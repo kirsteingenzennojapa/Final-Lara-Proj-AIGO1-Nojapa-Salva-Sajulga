@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\AppointmentController;
 use App\Http\Controllers\PatientController;
 use App\Http\Controllers\DoctorController;
 use App\Http\Controllers\ProfileController;
@@ -27,6 +28,12 @@ Route::middleware('auth')->group(function () {
 
     // Doctor Management
     Route::resource('doctors', DoctorController::class);
+
+    // Appointment Management
+    Route::resource('appointments', AppointmentController::class)->except('destroy');
+    Route::delete('appointments/{appointment}', [AppointmentController::class, 'destroy'])
+        ->middleware('role:admin')
+        ->name('appointments.destroy');
 
     // Admin-only User Management
     Route::middleware('role:admin')->group(function () {

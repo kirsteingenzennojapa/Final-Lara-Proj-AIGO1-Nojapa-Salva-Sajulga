@@ -31,7 +31,7 @@
     icon="doctors"
     :active="request()->routeIs('doctors.*')"
 />
-<x-sidebar-link label="Appointments" icon="appointments" disabled />
+        <x-sidebar-link href="{{ route('appointments.index') }}" label="Appointments" icon="appointments" :active="request()->routeIs('appointments.*')" />
         @if (auth()->user()->isAdmin())
             <x-sidebar-link href="{{ route('users.index') }}" label="User Management" icon="users" :active="request()->routeIs('users.*')" />
         @endif

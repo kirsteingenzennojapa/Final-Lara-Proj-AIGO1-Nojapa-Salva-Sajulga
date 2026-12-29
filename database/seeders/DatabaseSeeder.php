@@ -37,5 +37,11 @@ class DatabaseSeeder extends Seeder
                 'role' => 'staff',
             ]
         );
+
+        $this->call([
+            PatientSeeder::class,
+            DoctorSeeder::class,
+            AppointmentSeeder::class,
+        ]);
     }
 }
