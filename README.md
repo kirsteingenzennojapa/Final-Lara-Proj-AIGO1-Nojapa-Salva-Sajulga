@@ -10,7 +10,7 @@ CAMS provides role-based access for administrators and clinic staff, ensuring th
 
 **Status: Under Active Development**
 
-The core application foundation and Member 1 implementation are substantially completed. Patient, Doctor, and Appointment Management modules are assigned to the remaining group members and are pending completion and integration.
+The Member 1 foundation, Member 2 Patient and Doctor Management modules, and Member 3 Appointment Management module are implemented and integrated. The complete automated test suite passes against an isolated SQLite database.
 
 ### Implemented Features
 
@@ -22,6 +22,7 @@ The core application foundation and Member 1 implementation are substantially co
 - Administrator-only User Management
 - User creation, viewing, updating, and deletion
 - User search and role filtering
+- Patient and Doctor Management CRUD with search and filtering
 - User input validation
 - Administrator self-deletion protection
 - Last-administrator account protection
@@ -31,16 +32,15 @@ The core application foundation and Member 1 implementation are substantially co
 - Database-backed dashboard statistics
 - Chart.js appointment analytics
 - Shared Patient, Doctor, and Appointment models and migrations
+- Appointment Management CRUD with search, filtering, pagination, and role-based deletion
+- Appointment status transitions and doctor scheduling conflict protection
+- Appointment list, creation, editing, and detail pages integrated with the shared layout
 - Secure environment-based development account seeding
 - Automated authentication and authorization testing
 
 ### Pending Development
 
-- Patient Management CRUD
-- Doctor Management CRUD
-- Appointment Management CRUD
-- Integration of all assigned modules
-- Complete system testing
+- MySQL-specific scheduling concurrency verification
 - Final project documentation
 
 ## User Roles and Permissions
@@ -56,8 +56,9 @@ The core application foundation and Member 1 implementation are substantially co
 | Update user accounts | Yes | No |
 | Delete eligible user accounts | Yes | No |
 | Search and filter users | Yes | No |
-
-Permissions for Patient, Doctor, and Appointment Management will be finalized during module integration.
+| View, search, and filter appointments | Yes | Yes |
+| Create and update appointments and statuses | Yes | Yes |
+| Delete appointments | Yes | No |
 
 Public registration creates Staff accounts by default. Administrator privileges cannot be assigned through public registration.
 
@@ -235,6 +236,8 @@ Initialize the development accounts:
 php artisan db:seed
 ```
 
+The default seeder also ensures the sample patients and doctors exist, then adds ten fictional appointments. Run it only against your own local development database.
+
 Clear cached application configuration:
 
 ```bash
@@ -337,12 +340,11 @@ The actual MySQL development database must not be used for destructive automated
 
 | Metric | Result |
 |---|---|
-| Test file | CamsMemberOneTest.php |
-| Passed tests | 15 |
+| CamsMemberOneTest.php | 15 tests, 55 assertions |
+| AppointmentManagementTest.php | 15 tests, 74 assertions |
+| Full project suite | 67 tests, 232 assertions |
 | Failed tests | 0 |
-| Assertions | 55 |
 | Pass rate | 100% |
-| Full project suite | 40 tests, 122 assertions |
 
 The Member 1 test cases include:
 
